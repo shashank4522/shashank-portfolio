@@ -1,0 +1,3100 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-accent="cobalt">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shashank A Poojary — UI/UX Designer &amp; Frontend Developer</title>
+  <meta name="description"
+    content="Interactive UI/UX &amp; Frontend Portfolio of Shashank A Poojary — user flows, interactive prototypes, design systems, and 12 GitHub engineering projects." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <style>
+    /* =========================================================
+       DESIGN TOKENS — LINEAR / VERCEL / FRAMER DARK STUDIO
+       ========================================================= */
+    :root,
+    html[data-theme="dark"] {
+      --bg: #05070e;
+      --bg-navy: #090e1c;
+      --bg-elevated: rgba(13, 19, 36, 0.78);
+      --bg-elevated-solid: #0d1324;
+      --bg-glass: rgba(12, 18, 35, 0.66);
+      --bg-subtle: rgba(30, 41, 72, 0.45);
+      --ink: #f8fafc;
+      --ink-muted: #94a3b8;
+      --ink-faint: #64748b;
+      --border: rgba(148, 163, 184, 0.14);
+      --border-strong: rgba(148, 163, 184, 0.28);
+      --border-glow: rgba(59, 130, 246, 0.35);
+      --accent: #3b82f6;
+      --accent-2: #8b5cf6;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --accent-warm: #38bdf8;
+      --success: #22c55e;
+      --shadow-sm: 0 8px 28px rgba(2, 6, 23, 0.45);
+      --shadow-md: 0 20px 52px rgba(2, 6, 23, 0.6);
+      --shadow-lg: 0 32px 90px rgba(0, 0, 0, 0.78);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-display: "Outfit", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-serif: "Outfit", "Inter", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+      --container: 1180px;
+      --nav-height: 72px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html[data-theme="light"] {
+      --bg: #f8fafc;
+      --bg-navy: #eef2ff;
+      --bg-elevated: rgba(255, 255, 255, 0.88);
+      --bg-elevated-solid: #ffffff;
+      --bg-glass: rgba(255, 255, 255, 0.78);
+      --bg-subtle: rgba(226, 232, 240, 0.65);
+      --ink: #090d16;
+      --ink-muted: #475569;
+      --ink-faint: #64748b;
+      --border: rgba(15, 23, 42, 0.1);
+      --border-strong: rgba(15, 23, 42, 0.2);
+      --border-glow: rgba(37, 99, 235, 0.28);
+      --accent: #2563eb;
+      --accent-2: #7c3aed;
+      --accent-soft: rgba(37, 99, 235, 0.1);
+      --accent-warm: #0284c7;
+      --success: #16a34a;
+      --shadow-sm: 0 4px 20px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 16px 40px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 28px 70px rgba(15, 23, 42, 0.14);
+    }
+
+    /* Live Accent Switcher Palettes */
+    html[data-accent="violet"] {
+      --accent: #8b5cf6;
+      --accent-2: #ec4899;
+      --accent-soft: rgba(139, 92, 246, 0.16);
+      --border-glow: rgba(139, 92, 246, 0.4);
+    }
+
+    html[data-accent="emerald"] {
+      --accent: #10b981;
+      --accent-2: #3b82f6;
+      --accent-soft: rgba(16, 185, 129, 0.15);
+      --border-glow: rgba(16, 185, 129, 0.38);
+    }
+
+    html[data-accent="coral"] {
+      --accent: #f43f5e;
+      --accent-2: #8b5cf6;
+      --accent-soft: rgba(244, 63, 94, 0.15);
+      --border-glow: rgba(244, 63, 94, 0.38);
+    }
+
+    /* =========================================================
+       BASE & RESET
+       ========================================================= */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse 80% 50% at 50% -15%, rgba(37, 99, 235, 0.16), transparent),
+        radial-gradient(ellipse 60% 40% at 85% 15%, rgba(139, 92, 246, 0.12), transparent),
+        var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      transition: background 0.35s var(--ease), color 0.35s var(--ease);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+      font-family: var(--font-display);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    img,
+    svg {
+      display: block;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 8px;
+    }
+
+    .container {
+      width: min(var(--container), calc(100% - 2.5rem));
+      margin-inline: auto;
+    }
+
+    /* =========================================================
+       SCROLL PROGRESS, SUBTLE GRID BACKDROP & AURORA ORBS
+       ========================================================= */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2.5px;
+      width: 0%;
+      z-index: 200;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent-warm));
+      box-shadow: 0 0 14px color-mix(in srgb, var(--accent) 65%, transparent);
+      transition: width 0.08s linear;
+    }
+
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      overflow: hidden;
+    }
+
+    .ambient-bg::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(ellipse 75% 55% at 50% 10%, #000 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 75% 55% at 50% 10%, #000 35%, transparent 100%);
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(110px);
+      opacity: 0.24;
+      animation: floatOrb 22s ease-in-out infinite alternate;
+    }
+
+    .orb-1 {
+      width: 540px;
+      height: 540px;
+      top: -180px;
+      right: -120px;
+      background: radial-gradient(circle, var(--accent), transparent 70%);
+    }
+
+    .orb-2 {
+      width: 460px;
+      height: 460px;
+      top: 30%;
+      left: -180px;
+      background: radial-gradient(circle, var(--accent-2), transparent 70%);
+      animation-delay: -7s;
+    }
+
+    .orb-3 {
+      width: 420px;
+      height: 420px;
+      bottom: -140px;
+      right: 14%;
+      background: radial-gradient(circle, var(--accent-warm), transparent 70%);
+      animation-delay: -13s;
+      opacity: 0.14;
+    }
+
+    @keyframes floatOrb {
+      0% {
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+
+      100% {
+        transform: translate3d(38px, 26px, 0) scale(1.07);
+      }
+    }
+
+    /* =========================================================
+       12-COLUMN DESIGN GRID OVERLAY
+       ========================================================= */
+    .grid-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 90;
+      display: none;
+    }
+
+    body.show-grid .grid-overlay {
+      display: block;
+    }
+
+    .grid-overlay-inner {
+      width: min(var(--container), calc(100% - 2.5rem));
+      height: 100%;
+      margin-inline: auto;
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 20px;
+    }
+
+    .grid-col-guide {
+      background: color-mix(in srgb, var(--accent) 8%, transparent);
+      border-inline: 1px dashed color-mix(in srgb, var(--accent) 26%, transparent);
+      height: 100%;
+    }
+
+    /* =========================================================
+       STICKY MINIMAL GLASS NAVBAR
+       ========================================================= */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      height: var(--nav-height);
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      background: color-mix(in srgb, var(--bg) 72%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.9rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.98rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      box-shadow: 0 0 20px color-mix(in srgb, var(--accent) 42%, transparent);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.2rem;
+      padding: 0.28rem;
+      border-radius: 999px;
+      background: var(--bg-glass);
+      border: 1px solid var(--border);
+    }
+
+    .nav-links a {
+      padding: 0.38rem 0.82rem;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+      transition: color 0.2s, background 0.2s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--ink);
+      background: var(--bg-subtle);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .icon-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
+      padding: 0.42rem 0.78rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-glass);
+      backdrop-filter: blur(12px);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      transition: all 0.2s var(--ease);
+    }
+
+    .icon-pill:hover,
+    .icon-pill[aria-pressed="true"] {
+      color: var(--ink);
+      border-color: var(--border-strong);
+      background: var(--bg-subtle);
+      transform: translateY(-1px);
+    }
+
+    .icon-pill[aria-pressed="true"] {
+      color: var(--accent);
+      border-color: var(--border-glow);
+      background: var(--accent-soft);
+    }
+
+    .kbd-hint {
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      padding: 0.08rem 0.34rem;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-glass);
+      place-items: center;
+    }
+
+    /* =========================================================
+       HERO SECTION — PREMIUM LINEAR / APPLE LAYOUT
+       ========================================================= */
+    .hero {
+      padding: 5.2rem 0 4.4rem;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.16fr 0.94fr;
+      gap: 3.2rem;
+      align-items: center;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.42rem 0.95rem;
+      border-radius: 999px;
+      background: var(--bg-glass);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border-strong);
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+      margin-bottom: 1.5rem;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--success);
+      animation: pulseRing 2.2s infinite;
+    }
+
+    @keyframes pulseRing {
+      0% {
+        box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.5);
+      }
+
+      70% {
+        box-shadow: 0 0 0 8px rgba(34, 197, 94, 0);
+      }
+
+      100% {
+        box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+      }
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(2.65rem, 5.1vw, 4.35rem);
+      line-height: 1.03;
+      letter-spacing: -0.04em;
+      font-weight: 800;
+    }
+
+    .hero h1 .serif-italic {
+      font-family: var(--font-display);
+      font-style: normal;
+      font-weight: 800;
+      background: linear-gradient(120deg, #60a5fa 0%, var(--accent) 45%, var(--accent-2) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      padding-right: 0.04em;
+    }
+
+    .role-rotator {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      margin-top: 1.15rem;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--accent-warm);
+      background: var(--accent-soft);
+      border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+      padding: 0.36rem 0.85rem;
+      border-radius: 999px;
+    }
+
+    .hero-lead {
+      margin: 1.25rem 0 2rem;
+      font-size: 1.06rem;
+      line-height: 1.68;
+      color: var(--ink-muted);
+      max-width: 56ch;
+    }
+
+    .hero-lead strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      align-items: center;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.88rem 1.5rem;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.92rem;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 12px 30px color-mix(in srgb, var(--accent) 34%, transparent);
+      transition: transform 0.22s var(--ease), box-shadow 0.22s var(--ease);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 38px color-mix(in srgb, var(--accent) 46%, transparent);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1.32rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-glass);
+      backdrop-filter: blur(14px);
+      font-weight: 600;
+      font-size: 0.91rem;
+      transition: background 0.2s, transform 0.2s var(--ease), border-color 0.2s;
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-subtle);
+      border-color: var(--border-glow);
+      transform: translateY(-2px);
+    }
+
+    .hero-meta-row {
+      margin-top: 2.3rem;
+      padding-top: 1.45rem;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .meta-item {
+      padding: 0.8rem 0.95rem;
+      border-radius: var(--radius-sm);
+      background: var(--bg-glass);
+      border: 1px solid var(--border);
+    }
+
+    .meta-item span {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-faint);
+      margin-bottom: 0.18rem;
+    }
+
+    .meta-item strong {
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    /* Interactive Hero Prototype Glass Stage */
+    .hero-canvas-card {
+      background: linear-gradient(165deg, rgba(17, 24, 48, 0.88), rgba(9, 13, 28, 0.92));
+      backdrop-filter: blur(24px);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+      box-shadow: var(--shadow-lg), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      position: relative;
+    }
+
+    html[data-theme="light"] .hero-canvas-card {
+      background: var(--bg-glass);
+    }
+
+    .hero-canvas-card::after {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.45), rgba(139, 92, 246, 0.25), transparent 60%);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    .canvas-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 0.9rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 1rem;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .proto-tabs {
+      display: inline-flex;
+      gap: 0.25rem;
+      background: rgba(2, 6, 23, 0.45);
+      padding: 4px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    html[data-theme="light"] .proto-tabs {
+      background: var(--bg-subtle);
+    }
+
+    .proto-tab {
+      padding: 0.3rem 0.78rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      transition: all 0.2s;
+    }
+
+    .proto-tab.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #ffffff;
+      box-shadow: 0 4px 12px color-mix(in srgb, var(--accent) 35%, transparent);
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      gap: 2px;
+    }
+
+    .mode-switch button {
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      transition: all 0.2s;
+    }
+
+    .mode-switch button.active {
+      background: var(--bg-elevated-solid);
+      color: var(--ink);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    .preview-stage {
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: rgba(5, 8, 18, 0.65);
+      padding: 1.1rem;
+      min-height: 300px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.9rem;
+      transition: all 0.25s var(--ease);
+    }
+
+    html[data-theme="light"] .preview-stage {
+      background: var(--bg);
+    }
+
+    .preview-stage.wireframe * {
+      background: transparent !important;
+      color: var(--ink-muted) !important;
+      border-style: dashed !important;
+      box-shadow: none !important;
+    }
+
+    /* Interactive MyBus Seat Map inside Hero */
+    .seat-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.52rem;
+    }
+
+    .seat-btn {
+      padding: 0.56rem 0.35rem;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      transition: all 0.18s var(--ease);
+    }
+
+    .seat-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px color-mix(in srgb, var(--accent) 20%, transparent);
+    }
+
+    .seat-btn.selected {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 6px 16px color-mix(in srgb, var(--accent) 35%, transparent);
+    }
+
+    .seat-btn:disabled {
+      opacity: 0.32;
+      cursor: not-allowed;
+      text-decoration: line-through;
+    }
+
+    .proto-footer-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.82rem;
+    }
+
+    .dept-pills {
+      display: flex;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+    }
+
+    .dept-pill {
+      padding: 0.26rem 0.64rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      font-size: 0.73rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      transition: all 0.2s;
+    }
+
+    .dept-pill.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      border-color: transparent;
+    }
+
+    .mini-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.55rem;
+    }
+
+    .mini-stat-box {
+      padding: 0.68rem;
+      border-radius: 11px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+    }
+
+    .mini-stat-box small {
+      display: block;
+      font-size: 0.68rem;
+      color: var(--ink-faint);
+    }
+
+    .mini-stat-box strong {
+      font-size: 1.06rem;
+      font-weight: 700;
+    }
+
+    .mini-bar-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      padding: 0.75rem;
+      border-radius: 11px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+    }
+
+    .mini-bar-row {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.74rem;
+    }
+
+    .mini-bar-row span {
+      width: 72px;
+      color: var(--ink-muted);
+    }
+
+    .mini-bar-track {
+      flex: 1;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      overflow: hidden;
+    }
+
+    .mini-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transition: width 0.35s var(--ease);
+    }
+
+    /* =========================================================
+       TECH & UX MARQUEE STRIP
+       ========================================================= */
+    .marquee-wrap {
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+      background: rgba(9, 14, 28, 0.75);
+      padding: 0.95rem 0;
+    }
+
+    html[data-theme="light"] .marquee-wrap {
+      background: var(--bg-elevated-solid);
+    }
+
+    .marquee-track {
+      display: flex;
+      gap: 2.2rem;
+      width: max-content;
+      animation: marqueeScroll 30s linear infinite;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .marquee-wrap:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes marqueeScroll {
+      0% {
+        transform: translateX(0);
+      }
+
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
+    /* =========================================================
+       SECTIONS & SCROLL REVEAL
+       ========================================================= */
+    section {
+      padding: 5rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
+    }
+
+    .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1.5rem;
+      margin-bottom: 2.4rem;
+      flex-wrap: wrap;
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent-warm);
+      margin-bottom: 0.45rem;
+      display: block;
+      font-weight: 600;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: clamp(1.85rem, 3.2vw, 2.55rem);
+      letter-spacing: -0.032em;
+      line-height: 1.12;
+      font-weight: 700;
+    }
+
+    .section-sub {
+      margin: 0;
+      max-width: 52ch;
+      color: var(--ink-muted);
+      font-size: 0.96rem;
+    }
+
+    /* =========================================================
+       ABOUT ME BENTO OVERVIEW
+       ========================================================= */
+    .about-bento {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 1.25rem;
+    }
+
+    .bento-glass {
+      background: var(--bg-elevated);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      box-shadow: var(--shadow-sm), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      transition: transform 0.25s var(--ease), border-color 0.25s;
+    }
+
+    .bento-glass:hover {
+      border-color: var(--border-glow);
+    }
+
+    .about-stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.9rem;
+    }
+
+    .about-stat-tile {
+      padding: 1.15rem;
+      border-radius: var(--radius-md);
+      background: rgba(5, 8, 18, 0.55);
+      border: 1px solid var(--border);
+    }
+
+    html[data-theme="light"] .about-stat-tile {
+      background: var(--bg);
+    }
+
+    .about-stat-tile strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.65rem;
+      font-weight: 800;
+      background: linear-gradient(120deg, var(--ink), var(--accent));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      line-height: 1.15;
+    }
+
+    .about-stat-tile span {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      margin-top: 0.25rem;
+    }
+
+    /* =========================================================
+       CASE STUDIES — MODERN BENTO GRID + GLASSMORPHISM
+       ========================================================= */
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .filter-pill {
+      padding: 0.46rem 0.95rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-glass);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      transition: all 0.2s var(--ease);
+    }
+
+    .filter-pill.active,
+    .filter-pill:hover {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 6px 18px color-mix(in srgb, var(--accent) 28%, transparent);
+    }
+
+    .case-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 1.25rem;
+    }
+
+    /* Bento Grid Asymmetric Spans on Desktop */
+    .case-card {
+      grid-column: span 6;
+      background: var(--bg-elevated);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.45rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.15rem;
+      box-shadow: var(--shadow-sm), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      transition: transform 0.28s var(--ease), border-color 0.28s, box-shadow 0.28s;
+    }
+
+    .case-card:nth-child(1) {
+      grid-column: span 7;
+    }
+
+    .case-card:nth-child(2) {
+      grid-column: span 5;
+    }
+
+    .case-card:nth-child(3) {
+      grid-column: span 5;
+    }
+
+    .case-card:nth-child(4) {
+      grid-column: span 7;
+    }
+
+    .case-card:nth-child(5) {
+      grid-column: span 6;
+    }
+
+    .case-card:nth-child(6) {
+      grid-column: span 6;
+    }
+
+    .spotlight-card {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .spotlight-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.3s;
+      background: radial-gradient(460px circle at var(--mx, 50%) var(--my, 50%),
+          color-mix(in srgb, var(--accent) 16%, transparent),
+          transparent 62%);
+    }
+
+    .spotlight-card:hover::before {
+      opacity: 1;
+    }
+
+    .case-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--border-glow);
+      box-shadow: var(--shadow-md);
+    }
+
+    .case-thumb {
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background:
+        radial-gradient(circle at 85% 15%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 55%),
+        rgba(5, 8, 18, 0.72);
+      padding: 1rem;
+      height: 176px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      transition: border-color 0.25s;
+    }
+
+    html[data-theme="light"] .case-thumb {
+      background:
+        radial-gradient(circle at 85% 15%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 55%),
+        var(--bg);
+    }
+
+    .case-card:hover .case-thumb {
+      border-color: color-mix(in srgb, var(--accent) 35%, var(--border));
+    }
+
+    .case-kicker {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      color: var(--ink-faint);
+      letter-spacing: 0.04em;
+    }
+
+    .case-card h3 {
+      margin: 0.85rem 0 0.42rem;
+      font-size: 1.24rem;
+      letter-spacing: -0.022em;
+      line-height: 1.25;
+    }
+
+    .case-card p {
+      margin: 0;
+      color: var(--ink-muted);
+      font-size: 0.92rem;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      padding: 0.24rem 0.58rem;
+      border-radius: 7px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--ink-muted);
+    }
+
+    .case-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 0.95rem;
+      border-top: 1px solid var(--border);
+      gap: 0.75rem;
+    }
+
+    .text-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-weight: 600;
+      font-size: 0.88rem;
+      color: var(--accent-warm);
+    }
+
+    .text-link:hover {
+      text-decoration: underline;
+    }
+
+    .repo-ext-link {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      padding: 0.28rem 0.68rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(5, 8, 18, 0.55);
+      transition: all 0.2s;
+    }
+
+    html[data-theme="light"] .repo-ext-link {
+      background: var(--bg);
+    }
+
+    .repo-ext-link:hover {
+      color: var(--ink);
+      border-color: var(--border-glow);
+      background: var(--accent-soft);
+    }
+
+    /* =========================================================
+       INTERACTIVE BEFORE / AFTER UX REDESIGN SLIDER
+       ========================================================= */
+    .compare-shell {
+      background: var(--bg-elevated);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.45rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .compare-viewport {
+      position: relative;
+      height: 336px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      overflow: hidden;
+      user-select: none;
+      background: var(--bg);
+    }
+
+    .compare-layer {
+      position: absolute;
+      inset: 0;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .compare-after {
+      background:
+        radial-gradient(circle at 80% 20%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 55%),
+        var(--bg-navy);
+    }
+
+    html[data-theme="light"] .compare-after {
+      background: var(--bg);
+    }
+
+    .compare-before {
+      background: #141720;
+      color: #94a3b8;
+      clip-path: inset(0 calc(100% - var(--split, 50%)) 0 0);
+    }
+
+    html[data-theme="light"] .compare-before {
+      background: #e2e8f0;
+      color: #334155;
+    }
+
+    .compare-badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 0.28rem 0.62rem;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    .compare-divider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: var(--split, 50%);
+      width: 2px;
+      background: linear-gradient(180deg, var(--accent), var(--accent-2));
+      transform: translateX(-50%);
+      pointer-events: none;
+      box-shadow: 0 0 18px var(--accent);
+    }
+
+    .compare-handle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 0.88rem;
+      font-weight: 700;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.45);
+    }
+
+    .compare-range {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: ew-resize;
+      margin: 0;
+    }
+
+    /* =========================================================
+       GITHUB REPOSITORY DIRECTORY (ALL 12 REPOS)
+       ========================================================= */
+    .repo-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .repo-search {
+      width: min(340px, 100%);
+      padding: 0.6rem 1.05rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-glass);
+      backdrop-filter: blur(12px);
+      font-size: 0.88rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .repo-search:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .repo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.05rem;
+    }
+
+    .repo-card {
+      background: var(--bg-elevated);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.9rem;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      transition: transform 0.24s var(--ease), border-color 0.24s, box-shadow 0.24s;
+    }
+
+    .repo-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-glow);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .repo-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.65rem;
+    }
+
+    .repo-name {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      word-break: break-word;
+    }
+
+    .repo-lang {
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      padding: 0.22rem 0.55rem;
+      border-radius: 7px;
+      background: var(--accent-soft);
+      border: 1px solid color-mix(in srgb, var(--accent) 24%, transparent);
+      color: var(--accent-warm);
+      white-space: nowrap;
+    }
+
+    .repo-desc {
+      margin: 0.5rem 0 0;
+      font-size: 0.87rem;
+      color: var(--ink-muted);
+    }
+
+    .repo-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--ink-faint);
+    }
+
+    /* =========================================================
+       PROCESS & SKILLS BENTO CARDS
+       ========================================================= */
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.1rem;
+      margin-bottom: 2.2rem;
+    }
+
+    .process-step {
+      background: var(--bg-elevated);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.35rem;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      transition: transform 0.24s var(--ease), border-color 0.24s;
+    }
+
+    .process-step:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-glow);
+    }
+
+    .step-num {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--accent-warm);
+      margin-bottom: 0.6rem;
+      display: inline-block;
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      font-weight: 600;
+    }
+
+    .process-step h3 {
+      margin: 0.25rem 0 0.45rem;
+      font-size: 1.06rem;
+    }
+
+    .process-step p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+
+    .skills-split {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 1.2rem;
+    }
+
+    .skill-panel {
+      grid-column: span 4;
+      background: var(--bg-elevated);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.45rem;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      transition: border-color 0.25s, transform 0.25s var(--ease);
+    }
+
+    .skill-panel:first-child {
+      grid-column: span 5;
+      background:
+        radial-gradient(circle at 90% 10%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 60%),
+        var(--bg-elevated);
+    }
+
+    .skill-panel:nth-child(2) {
+      grid-column: span 4;
+    }
+
+    .skill-panel:nth-child(3) {
+      grid-column: span 3;
+    }
+
+    .skill-panel:hover {
+      border-color: var(--border-glow);
+      transform: translateY(-3px);
+    }
+
+    .skill-panel h4 {
+      margin: 0 0 0.95rem;
+      font-size: 1.04rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .skill-panel h4 span {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--accent-warm);
+      background: var(--accent-soft);
+      padding: 0.16rem 0.5rem;
+      border-radius: 6px;
+      font-weight: 500;
+    }
+
+    .skill-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.48rem;
+    }
+
+    .skill-chip {
+      padding: 0.38rem 0.72rem;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: rgba(5, 8, 18, 0.55);
+      font-size: 0.82rem;
+      font-weight: 500;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    html[data-theme="light"] .skill-chip {
+      background: var(--bg);
+    }
+
+    .skill-chip:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    /* =========================================================
+       DESIGN SYSTEM & THEME LAB
+       ========================================================= */
+    .tokens-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 1.35rem;
+    }
+
+    .token-box {
+      background: var(--bg-elevated);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+
+    .accent-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-top: 1rem;
+    }
+
+    .accent-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.44rem 0.88rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(5, 8, 18, 0.55);
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+
+    html[data-theme="light"] .accent-pill {
+      background: var(--bg);
+    }
+
+    .accent-pill.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--ink);
+    }
+
+    .accent-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+    }
+
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.75rem;
+      margin-top: 1.1rem;
+    }
+
+    .swatch-btn {
+      text-align: left;
+      padding: 0.58rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(5, 8, 18, 0.55);
+      transition: transform 0.2s var(--ease), border-color 0.2s;
+    }
+
+    html[data-theme="light"] .swatch-btn {
+      background: var(--bg);
+    }
+
+    .swatch-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-glow);
+    }
+
+    .swatch-color {
+      height: 44px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      margin-bottom: 0.5rem;
+    }
+
+    .swatch-btn strong {
+      display: block;
+      font-size: 0.78rem;
+    }
+
+    .swatch-btn small {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--ink-faint);
+    }
+
+    .type-scale {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      margin-top: 1rem;
+    }
+
+    .type-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 0.68rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .type-row code {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      color: var(--ink-faint);
+      white-space: nowrap;
+    }
+
+    /* =========================================================
+       MODERN CONNECTED TIMELINE (EXPERIENCE & EDUCATION)
+       ========================================================= */
+    .timeline-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.35rem;
+      padding-left: 2.35rem;
+    }
+
+    .timeline-grid::before {
+      content: "";
+      position: absolute;
+      top: 0.75rem;
+      bottom: 0.75rem;
+      left: 0.55rem;
+      width: 2px;
+      background: linear-gradient(180deg, var(--accent), var(--accent-2), var(--accent-warm));
+      opacity: 0.5;
+    }
+
+    .timeline-card {
+      position: relative;
+      background: var(--bg-elevated);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.55rem 1.65rem;
+      display: grid;
+      grid-template-columns: 0.4fr 0.6fr;
+      gap: 1.5rem;
+      align-items: start;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      transition: transform 0.24s var(--ease), border-color 0.24s, box-shadow 0.24s;
+    }
+
+    .timeline-card::before {
+      content: "";
+      position: absolute;
+      top: 1.65rem;
+      left: -2.23rem;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      border: 3px solid var(--bg);
+      box-shadow: 0 0 14px var(--accent);
+    }
+
+    .timeline-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-glow);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .timeline-date {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      color: var(--accent-warm);
+      margin-bottom: 0.5rem;
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      font-weight: 600;
+    }
+
+    .timeline-card h3 {
+      margin: 0.2rem 0 0.25rem;
+      font-size: 1.15rem;
+    }
+
+    .timeline-org {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      margin-bottom: 0;
+      display: block;
+    }
+
+    .timeline-card ul {
+      margin: 0;
+      padding-left: 1.15rem;
+      color: var(--ink-muted);
+      font-size: 0.9rem;
+    }
+
+    .timeline-card li+li {
+      margin-top: 0.45rem;
+    }
+
+    /* =========================================================
+       CONTACT SECTION WITH PREMIUM INPUTS
+       ========================================================= */
+    .contact-card {
+      background:
+        radial-gradient(circle at 12% 15%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 55%),
+        radial-gradient(circle at 88% 85%, color-mix(in srgb, var(--accent-2) 14%, transparent), transparent 55%),
+        var(--bg-elevated);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 2.35rem;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 2.2rem;
+      align-items: start;
+      box-shadow: var(--shadow-md);
+    }
+
+    .contact-card h2 {
+      margin: 0 0 0.7rem;
+      font-size: clamp(1.75rem, 3vw, 2.35rem);
+      letter-spacing: -0.03em;
+    }
+
+    .contact-card p {
+      margin: 0 0 1.4rem;
+      color: var(--ink-muted);
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .contact-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      padding: 0.85rem 0.95rem;
+      border-radius: var(--radius-md);
+      background: rgba(5, 8, 18, 0.55);
+      border: 1px solid var(--border);
+      font-size: 0.86rem;
+    }
+
+    html[data-theme="light"] .contact-item {
+      background: var(--bg);
+    }
+
+    .contact-item small {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--ink-faint);
+      text-transform: uppercase;
+    }
+
+    .contact-item strong {
+      word-break: break-word;
+    }
+
+    .contact-form {
+      background: rgba(5, 8, 18, 0.55);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    html[data-theme="light"] .contact-form {
+      background: var(--bg);
+    }
+
+    .form-field label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .premium-input {
+      width: 100%;
+      padding: 0.72rem 0.95rem;
+      border-radius: 11px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated-solid);
+      color: var(--ink);
+      font-size: 0.9rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .premium-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .site-footer {
+      padding: 2.2rem 0 3rem;
+      font-size: 0.85rem;
+      color: var(--ink-faint);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    /* =========================================================
+       MODALS (CASE STUDY & COMMAND PALETTE)
+       ========================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.74);
+      backdrop-filter: blur(10px);
+      z-index: 120;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      width: min(860px, 100%);
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--bg-elevated-solid);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      padding: 1.85rem;
+      animation: modalPop 0.22s var(--ease);
+    }
+
+    @keyframes modalPop {
+      from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.98);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 1.1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-head h2 {
+      margin: 0.25rem 0 0;
+      font-size: 1.6rem;
+      letter-spacing: -0.025em;
+    }
+
+    .close-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      display: grid;
+      place-items: center;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+
+    .modal-body {
+      padding-top: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .modal-columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .modal-box {
+      padding: 1rem 1.1rem;
+      border-radius: var(--radius-md);
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+
+    .modal-box h4 {
+      margin: 0 0 0.45rem;
+      font-size: 0.9rem;
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent-warm);
+    }
+
+    .modal-box p,
+    .modal-box ul {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+    }
+
+    .modal-box ul {
+      padding-left: 1.1rem;
+    }
+
+    .modal-mockup {
+      padding: 1.1rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--bg);
+    }
+
+    .mockup-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.9rem;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .mockup-canvas.wireframe * {
+      background: transparent !important;
+      color: var(--ink-muted) !important;
+      border-style: dashed !important;
+    }
+
+    .cmd-dialog {
+      width: min(560px, 100%);
+      background: var(--bg-elevated-solid);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      animation: modalPop 0.18s var(--ease);
+    }
+
+    .cmd-input {
+      width: 100%;
+      padding: 1rem 1.2rem;
+      border: none;
+      border-bottom: 1px solid var(--border);
+      background: transparent;
+      font-size: 0.98rem;
+      outline: none;
+    }
+
+    .cmd-list {
+      max-height: 330px;
+      overflow-y: auto;
+      padding: 0.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .cmd-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.68rem 0.9rem;
+      border-radius: 10px;
+      text-align: left;
+      font-size: 0.9rem;
+      transition: background 0.15s;
+    }
+
+    .cmd-item:hover {
+      background: var(--accent-soft);
+      color: var(--accent-warm);
+    }
+
+    .cmd-item small {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-faint);
+    }
+
+    /* =========================================================
+       TOAST
+       ========================================================= */
+    .toast {
+      position: fixed;
+      bottom: 1.4rem;
+      right: 1.4rem;
+      z-index: 160;
+      padding: 0.74rem 1.15rem;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #ffffff;
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.25s, transform 0.25s var(--ease);
+    }
+
+    .toast.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =========================================================
+       RESPONSIVE & REDUCED MOTION
+       ========================================================= */
+    @media (max-width: 980px) {
+
+      .hero-grid,
+      .about-bento,
+      .repo-grid,
+      .process-grid,
+      .tokens-grid,
+      .timeline-grid,
+      .contact-card,
+      .modal-columns {
+        grid-template-columns: 1fr;
+      }
+
+      .case-card,
+      .case-card:nth-child(n),
+      .skill-panel,
+      .skill-panel:nth-child(n) {
+        grid-column: span 12;
+      }
+
+      .timeline-grid {
+        padding-left: 0;
+      }
+
+      .timeline-card {
+        grid-template-columns: 1fr;
+        gap: 0.9rem;
+      }
+
+      .timeline-grid::before,
+      .timeline-card::before {
+        display: none;
+      }
+
+      .swatch-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 760px) {
+      .nav-links {
+        position: fixed;
+        top: var(--nav-height);
+        left: 0;
+        right: 0;
+        background: var(--bg-elevated-solid);
+        border-bottom: 1px solid var(--border);
+        border-radius: 0;
+        padding: 1rem 1.25rem;
+        flex-direction: column;
+        align-items: stretch;
+        display: none;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .menu-toggle {
+        display: grid;
+      }
+
+      .grid-toggle-label,
+      .kbd-hint {
+        display: none;
+      }
+
+      .hero-meta-row,
+      .contact-list {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Ambient Backdrop Orbs + Architectural Grid -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- 12-Column Grid Overlay for Design Inspection -->
+  <div class="grid-overlay" aria-hidden="true">
+    <div class="grid-overlay-inner">
+      <div class="grid-col-guide"></div>
+      <div class="grid-col-guide"></div>
+      <div class="grid-col-guide"></div>
+      <div class="grid-col-guide"></div>
+      <div class="grid-col-guide"></div>
+      <div class="grid-col-guide"></div>
+      <div class="grid-col-guide"></div>
+      <div class="grid-col-guide"></div>
+      <div class="grid-col-guide"></div>
+      <div class="grid-col-guide"></div>
+      <div class="grid-col-guide"></div>
+      <div class="grid-col-guide"></div>
+    </div>
+  </div>
+
+  <!-- Minimal Sticky Glass Navbar -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="Shashank A Poojary Home">
+        <span class="brand-mark">SP</span>
+        <span>Shashank A Poojary</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
+        <a href="#work">Case Studies</a>
+        <a href="#ux-compare">UX Redesign</a>
+        <a href="#github-repos">GitHub (12)</a>
+        <a href="#process">About &amp; Skills</a>
+        <a href="#background">Timeline</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-pill" id="cmdOpenBtn" type="button" title="Open quick command palette (Ctrl+K)">
+          <span>⌘</span>
+          <span class="kbd-hint">Ctrl+K</span>
+        </button>
+        <button class="icon-pill" id="gridToggle" type="button" aria-pressed="false"
+          title="Toggle 12-column layout grid">
+          <span>#</span>
+          <span class="grid-toggle-label">Grid</span>
+        </button>
+        <button class="icon-pill" id="themeToggle" type="button" aria-pressed="true" title="Switch light or dark theme">
+          <span id="themeIcon">☀</span>
+          <span id="themeLabel">Light</span>
+        </button>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation menu"
+          aria-expanded="false">
+          ☰
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="status-pill">
+            <span class="status-dot"></span>
+            <span>Available for UI/UX Designer &amp; Frontend Roles · Bengaluru, India</span>
+          </div>
+
+          <h1>
+            Crafting <span class="serif-italic">interactive</span> experiences backed by real product code.
+          </h1>
+
+          <div class="role-rotator" aria-live="polite">
+            <span>◆</span>
+            <span id="roleCycleText">UI/UX Designer · Responsive Interfaces</span>
+          </div>
+
+          <p class="hero-lead">
+            I’m <strong>Shashank A Poojary</strong>, a BCA graduate pairing user-centered UI/UX design thinking with
+            HTML5, CSS3, JavaScript, React, Next.js, Android, and Django—turning ticketing, HR, IT operations, and field
+            survey workflows into intuitive products.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#work" class="btn-primary">Explore Case Studies ↓</a>
+            <a href="#github-repos" class="btn-secondary">All 12 GitHub Projects</a>
+            <button type="button" class="btn-secondary" id="copyEmailHero">Copy Email</button>
+          </div>
+
+          <div class="hero-meta-row">
+            <div class="meta-item">
+              <span>Interactive Craft</span>
+              <strong>Prototypes + Live Code</strong>
+            </div>
+            <div class="meta-item">
+              <span>GitHub Archive</span>
+              <strong>12 Public Repositories</strong>
+            </div>
+            <div class="meta-item">
+              <span>Education</span>
+              <strong>BCA (2021–2024) · Manipal</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Live Hero Prototype -->
+        <aside class="hero-canvas-card" aria-label="Interactive UI/UX live prototype">
+          <div class="canvas-topbar">
+            <div class="proto-tabs" role="tablist" aria-label="Prototype switcher">
+              <button type="button" class="proto-tab active" data-proto="mybus" role="tab" aria-selected="true">MyBus
+                Flow</button>
+              <button type="button" class="proto-tab" data-proto="employeehub" role="tab"
+                aria-selected="false">EmployeeHub</button>
+            </div>
+            <div class="mode-switch" role="group" aria-label="Preview fidelity mode">
+              <button type="button" class="active" data-hero-mode="hifi">UI</button>
+              <button type="button" data-hero-mode="wireframe">Wireframe</button>
+            </div>
+          </div>
+
+          <div class="preview-stage" id="heroPreviewStage">
+            <!-- Dynamically rendered interactive prototype by app.js -->
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- UX Focus Marquee -->
+    <div class="marquee-wrap" aria-hidden="true">
+      <div class="marquee-track">
+        <span>User Flows</span><span>•</span>
+        <span>Wireframing</span><span>•</span>
+        <span>Design Systems</span><span>•</span>
+        <span>Responsive Grids</span><span>•</span>
+        <span>HTML5 &amp; CSS3</span><span>•</span>
+        <span>JavaScript &amp; React</span><span>•</span>
+        <span>Next.js &amp; TypeScript</span><span>•</span>
+        <span>Bootstrap &amp; Tailwind</span><span>•</span>
+        <span>Offline-First Android UX</span><span>•</span>
+        <span>Django REST APIs</span><span>•</span>
+        <span>User Flows</span><span>•</span>
+        <span>Wireframing</span><span>•</span>
+        <span>Design Systems</span><span>•</span>
+        <span>Responsive Grids</span><span>•</span>
+        <span>HTML5 &amp; CSS3</span><span>•</span>
+        <span>JavaScript &amp; React</span><span>•</span>
+        <span>Next.js &amp; TypeScript</span><span>•</span>
+        <span>Bootstrap &amp; Tailwind</span><span>•</span>
+        <span>Offline-First Android UX</span><span>•</span>
+        <span>Django REST APIs</span>
+      </div>
+    </div>
+
+    <!-- Selected Case Studies (Modern Bento Grid) -->
+    <section id="work">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">01 / Featured UI/UX Case Studies</span>
+            <h2>Resume &amp; flagship GitHub products</h2>
+          </div>
+
+          <div class="filter-pills" role="group" aria-label="Filter featured projects by focus">
+            <button type="button" class="filter-pill active" data-filter="all">All Featured (6)</button>
+            <button type="button" class="filter-pill" data-filter="dashboard">Dashboards &amp; Ops</button>
+            <button type="button" class="filter-pill" data-filter="booking">Booking &amp; Community</button>
+            <button type="button" class="filter-pill" data-filter="mobile">Mobile &amp; Systems</button>
+          </div>
+        </div>
+
+        <div class="case-grid" id="caseGrid">
+          <!-- 1. MyBus -->
+          <article class="case-card spotlight-card reveal" data-category="booking">
+            <div>
+              <div class="case-thumb">
+                <div class="case-kicker">
+                  <span>CASE STUDY 01</span>
+                  <span>INTERNSHIP · MY COMPUTER</span>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem;">
+                  <div
+                    style="padding: 0.6rem; border-radius: 10px; background: var(--bg-elevated); border: 1px solid var(--border); font-size: 0.75rem;">
+                    <strong>Route Search</strong>
+                    <div style="color: var(--ink-faint); margin-top: 2px;">Udupi → Bengaluru</div>
+                  </div>
+                  <div
+                    style="padding: 0.6rem; border-radius: 10px; background: var(--accent-soft); border: 1px solid var(--accent); font-size: 0.75rem; color: var(--accent-warm);">
+                    <strong>Seat Map</strong>
+                    <div style="margin-top: 2px;">2 Seats Selected</div>
+                  </div>
+                </div>
+                <div style="height: 8px; border-radius: 999px; background: var(--bg-subtle); overflow: hidden;">
+                  <div
+                    style="width: 72%; height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-2));">
+                  </div>
+                </div>
+              </div>
+
+              <h3>MyBus — Bus Ticketing User Flow &amp; Booking UI</h3>
+              <p>Designed responsive ticket booking screens and clear passenger-to-checkout flows during my internship
+                at My Computer, Udupi.</p>
+            </div>
+
+            <div>
+              <div class="tag-row" style="margin-bottom: 1rem;">
+                <span class="tag">Booking Flow</span>
+                <span class="tag">HTML / CSS / JS</span>
+                <span class="tag">PHP &amp; MySQL</span>
+              </div>
+              <div class="case-footer">
+                <button type="button" class="text-link open-case" data-case="mybus">Read Case Study →</button>
+                <a href="https://github.com/shashank4522/MyBus" target="_blank" rel="noopener noreferrer"
+                  class="repo-ext-link">GitHub ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2. EmployeeHub -->
+          <article class="case-card spotlight-card reveal" data-category="dashboard">
+            <div>
+              <div class="case-thumb">
+                <div class="case-kicker">
+                  <span>CASE STUDY 02</span>
+                  <span>HR &amp; PAYROLL UX</span>
+                </div>
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.45rem;">
+                  <div
+                    style="padding: 0.5rem; border-radius: 9px; background: var(--bg-elevated); border: 1px solid var(--border); font-size: 0.72rem;">
+                    <span style="color: var(--ink-faint);">Staff</span>
+                    <div style="font-weight: 700;">CRUD</div>
+                  </div>
+                  <div
+                    style="padding: 0.5rem; border-radius: 9px; background: var(--bg-elevated); border: 1px solid var(--border); font-size: 0.72rem;">
+                    <span style="color: var(--ink-faint);">Payroll</span>
+                    <div style="font-weight: 700;">Payslips</div>
+                  </div>
+                  <div
+                    style="padding: 0.5rem; border-radius: 9px; background: var(--bg-elevated); border: 1px solid var(--border); font-size: 0.72rem;">
+                    <span style="color: var(--ink-faint);">Logs</span>
+                    <div style="font-weight: 700;">Charts</div>
+                  </div>
+                </div>
+                <div style="display: flex; gap: 0.4rem; align-items: flex-end; height: 34px;">
+                  <div style="flex: 1; height: 45%; background: var(--bg-subtle); border-radius: 4px;"></div>
+                  <div style="flex: 1; height: 80%; background: var(--accent); border-radius: 4px;"></div>
+                  <div style="flex: 1; height: 60%; background: var(--bg-subtle); border-radius: 4px;"></div>
+                  <div style="flex: 1; height: 95%; background: var(--accent-2); border-radius: 4px;"></div>
+                </div>
+              </div>
+
+              <h3>EmployeeHub — Workforce &amp; Payroll Dashboard</h3>
+              <p>Structured employee directory filtering, payroll/payslip workflows, activity logs, and interactive
+                charts in Bootstrap 5.3 + Django REST.</p>
+            </div>
+
+            <div>
+              <div class="tag-row" style="margin-bottom: 1rem;">
+                <span class="tag">Dashboard UX</span>
+                <span class="tag">Bootstrap 5.3</span>
+                <span class="tag">Django REST</span>
+              </div>
+              <div class="case-footer">
+                <button type="button" class="text-link open-case" data-case="employeehub">Read Case Study →</button>
+                <a href="https://github.com/shashank4522/employee-management-system" target="_blank"
+                  rel="noopener noreferrer" class="repo-ext-link">GitHub ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3. IT Tech Support Portal -->
+          <article class="case-card spotlight-card reveal" data-category="dashboard">
+            <div>
+              <div class="case-thumb">
+                <div class="case-kicker">
+                  <span>CASE STUDY 03</span>
+                  <span>OPERATIONS SUITE</span>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.45rem;">
+                  <div
+                    style="padding: 0.55rem; border-radius: 9px; background: var(--bg-elevated); border: 1px solid var(--border); font-size: 0.72rem;">
+                    <span style="color: var(--ink-faint);">Queue</span>
+                    <div style="font-weight: 700;">Incidents</div>
+                  </div>
+                  <div
+                    style="padding: 0.55rem; border-radius: 9px; background: var(--accent-soft); border: 1px solid var(--accent); font-size: 0.72rem; color: var(--accent-warm);">
+                    <span>SLA Priority</span>
+                    <div style="font-weight: 700;">Triage View</div>
+                  </div>
+                </div>
+                <div style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-faint);">
+                  React + Vite · Enterprise Incident Management
+                </div>
+              </div>
+
+              <h3>IT Tech Support Portal — Incident Operations UI</h3>
+              <p>Enterprise technical support and incident management operations suite built in React + Vite for clean
+                ticket triage and status visibility.</p>
+            </div>
+
+            <div>
+              <div class="tag-row" style="margin-bottom: 1rem;">
+                <span class="tag">Enterprise UX</span>
+                <span class="tag">React + Vite</span>
+                <span class="tag">JavaScript</span>
+              </div>
+              <div class="case-footer">
+                <button type="button" class="text-link open-case" data-case="supportportal">Read Case Study →</button>
+                <a href="https://github.com/shashank4522/it-tech-support-portal" target="_blank"
+                  rel="noopener noreferrer" class="repo-ext-link">GitHub ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 4. FieldTrack -->
+          <article class="case-card spotlight-card reveal" data-category="mobile">
+            <div>
+              <div class="case-thumb">
+                <div class="case-kicker">
+                  <span>CASE STUDY 04</span>
+                  <span>OFFLINE-FIRST MOBILE</span>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.55rem;">
+                  <div
+                    style="padding: 0.55rem; border-radius: 9px; background: var(--bg-elevated); border: 1px solid var(--border); font-size: 0.74rem;">
+                    <span style="color: var(--ink-faint);">Field Mode</span>
+                    <div style="font-weight: 700;">Offline Sync</div>
+                  </div>
+                  <div
+                    style="padding: 0.55rem; border-radius: 9px; background: var(--bg-elevated); border: 1px solid var(--border); font-size: 0.74rem;">
+                    <span style="color: var(--ink-faint);">Android</span>
+                    <div style="font-weight: 700;">MVVM UI</div>
+                  </div>
+                </div>
+                <div style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--success);">
+                  ● Smart Crop Survey &amp; Field Inspection
+                </div>
+              </div>
+
+              <h3>FieldTrack — Smart Crop Survey Mobile App</h3>
+              <p>Offline-first Android mobile app &amp; backend system designed for agricultural field officers and
+                agronomists working in low-connectivity zones.</p>
+            </div>
+
+            <div>
+              <div class="tag-row" style="margin-bottom: 1rem;">
+                <span class="tag">Mobile UX</span>
+                <span class="tag">Offline-First</span>
+                <span class="tag">Android Java</span>
+              </div>
+              <div class="case-footer">
+                <button type="button" class="text-link open-case" data-case="fieldtrack">Read Case Study →</button>
+                <a href="https://github.com/shashank4522/-fieldtrack-smart-crop-survey" target="_blank"
+                  rel="noopener noreferrer" class="repo-ext-link">GitHub ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 5. FoodSaver -->
+          <article class="case-card spotlight-card reveal" data-category="booking">
+            <div>
+              <div class="case-thumb">
+                <div class="case-kicker">
+                  <span>CASE STUDY 05</span>
+                  <span>CIVIC &amp; GEOLOCATION UX</span>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 0.45rem;">
+                  <div
+                    style="padding: 0.52rem; border-radius: 9px; background: var(--bg-elevated); border: 1px solid var(--border); font-size: 0.74rem;">
+                    <strong>ShareFoodForm.tsx</strong> · Geolocation API
+                  </div>
+                  <div
+                    style="padding: 0.48rem; border-radius: 9px; background: var(--accent-soft); border: 1px solid var(--accent); font-size: 0.72rem; color: var(--accent-warm);">
+                    Offline post queue → Auto-sync when online
+                  </div>
+                </div>
+              </div>
+
+              <h3>FoodSaver — Offline Food Donation &amp; Geo Web App</h3>
+              <p>Next.js &amp; TypeScript web app enabling users to share and donate food items with browser Geolocation
+                capture and offline-to-online sync.</p>
+            </div>
+
+            <div>
+              <div class="tag-row" style="margin-bottom: 1rem;">
+                <span class="tag">Next.js</span>
+                <span class="tag">TypeScript</span>
+                <span class="tag">Geolocation API</span>
+              </div>
+              <div class="case-footer">
+                <button type="button" class="text-link open-case" data-case="foodsaver">Read Case Study →</button>
+                <a href="https://github.com/shashank4522/FoodSaver" target="_blank" rel="noopener noreferrer"
+                  class="repo-ext-link">GitHub ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 6. Personal Portfolio Website -->
+          <article class="case-card spotlight-card reveal" data-category="mobile">
+            <div>
+              <div class="case-thumb">
+                <div class="case-kicker">
+                  <span>CASE STUDY 06</span>
+                  <span>UI SYSTEM · PERFORMANCE</span>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 0.45rem;">
+                  <div style="display: flex; gap: 0.4rem;">
+                    <span class="tag">Component Library</span>
+                    <span class="tag">Lazy Loading</span>
+                  </div>
+                  <div
+                    style="padding: 0.52rem; border-radius: 9px; background: var(--bg-elevated); border: 1px solid var(--border); font-size: 0.73rem;">
+                    Mobile-first breakpoints · Code-splitting · Reusable UI
+                  </div>
+                </div>
+                <div style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--success);">
+                  ● Smooth Navigation &amp; Responsive Tokens
+                </div>
+              </div>
+
+              <h3>Responsive Portfolio System &amp; UI Architecture</h3>
+              <p>Built reusable component patterns, smooth navigation, responsive layouts, and lazy-loaded views using
+                React.js and Tailwind CSS.</p>
+            </div>
+
+            <div>
+              <div class="tag-row" style="margin-bottom: 1rem;">
+                <span class="tag">React.js</span>
+                <span class="tag">Tailwind CSS</span>
+                <span class="tag">Code-Splitting</span>
+              </div>
+              <div class="case-footer">
+                <button type="button" class="text-link open-case" data-case="portfolio">Read Case Study →</button>
+                <a href="https://github.com/shashank4522/-Portfolio" target="_blank" rel="noopener noreferrer"
+                  class="repo-ext-link">GitHub ↗</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Before / After UX Redesign Comparison -->
+    <section id="ux-compare">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">02 / Interactive UX Craft</span>
+            <h2>Before vs. After Interface Thinking</h2>
+          </div>
+          <p class="section-sub">
+            Drag the slider below to compare a cluttered legacy admin form against a clean, scannable UI layout with
+            clear visual hierarchy.
+          </p>
+        </div>
+
+        <div class="compare-shell reveal">
+          <div class="compare-viewport" id="compareViewport" style="--split: 52%;">
+            <!-- AFTER LAYER -->
+            <div class="compare-layer compare-after">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span class="compare-badge" style="background:var(--accent-soft); color:var(--accent-warm);">AFTER ·
+                  PRIORITIZED UI</span>
+                <span class="canvas-label">Clear Hierarchy · 3-Step Focus</span>
+              </div>
+
+              <div style="display:grid; grid-template-columns:1.2fr 1fr; gap:1rem; align-items:center;">
+                <div
+                  style="padding:1.05rem; border-radius:14px; background:var(--bg-elevated); border:1px solid var(--border); box-shadow:var(--shadow-sm);">
+                  <div style="font-size:0.74rem; color:var(--ink-faint); font-family:var(--font-mono);">STEP 2 OF 3 ·
+                    SEAT SELECTION</div>
+                  <div style="font-weight:700; font-size:1.06rem; margin:0.2rem 0 0.7rem;">Udupi → Bengaluru Express
+                  </div>
+                  <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+                    <span class="tag" style="background:var(--accent-soft); color:var(--accent-warm);">Seats: A2,
+                      A3</span>
+                    <span class="tag">Window Preference</span>
+                  </div>
+                </div>
+                <div
+                  style="padding:1.05rem; border-radius:14px; background:var(--bg-elevated); border:1px solid var(--border);">
+                  <div style="font-size:0.78rem; color:var(--ink-muted);">Primary CTA</div>
+                  <div
+                    style="margin-top:0.55rem; padding:0.6rem 0.95rem; border-radius:999px; background:linear-gradient(135deg, var(--accent), var(--accent-2)); color:#fff; font-weight:600; font-size:0.84rem; text-align:center;">
+                    Continue to Checkout →
+                  </div>
+                </div>
+              </div>
+
+              <div style="font-size:0.84rem; color:var(--ink-muted);">
+                Progressive disclosure, generous whitespace, and clear primary action contrast reduce cognitive load.
+              </div>
+            </div>
+
+            <!-- BEFORE LAYER -->
+            <div class="compare-layer compare-before">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span class="compare-badge" style="background:rgba(148,163,184,0.16);">BEFORE · CLUTTERED LEGACY
+                  UI</span>
+                <span style="font-family:var(--font-mono); font-size:0.72rem;">Dense Inputs · Low Contrast</span>
+              </div>
+
+              <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:0.45rem; font-size:0.76rem;">
+                <div style="border:1px solid rgba(148,163,184,0.28); padding:0.48rem;">Field 1: Route ID *</div>
+                <div style="border:1px solid rgba(148,163,184,0.28); padding:0.48rem;">Field 2: Bus Code *</div>
+                <div style="border:1px solid rgba(148,163,184,0.28); padding:0.48rem;">Field 3: Depot Ref</div>
+                <div style="border:1px solid rgba(148,163,184,0.28); padding:0.48rem;">Field 4: Seat Raw #</div>
+                <div style="border:1px solid rgba(148,163,184,0.28); padding:0.48rem;">Field 5: Tax Code</div>
+                <div style="border:1px solid rgba(148,163,184,0.28); padding:0.48rem;">Submit / Reset / Cancel</div>
+              </div>
+
+              <div style="font-size:0.84rem;">
+                Every field competes equally for attention with no step grouping or visual hierarchy.
+              </div>
+            </div>
+
+            <div class="compare-divider" aria-hidden="true">
+              <div class="compare-handle">↔</div>
+            </div>
+
+            <input type="range" min="10" max="90" value="52" id="compareSlider" class="compare-range"
+              aria-label="Drag to compare before and after UI design" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Complete GitHub Projects Directory (All 12 Public Repos) -->
+    <section id="github-repos">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">03 / All GitHub Projects</span>
+            <h2>Complete GitHub Repository Archive (12)</h2>
+          </div>
+          <p class="section-sub">
+            Every public repository from <strong>github.com/shashank4522</strong>—filter by tech focus or search by
+            project name.
+          </p>
+        </div>
+
+        <div class="repo-controls">
+          <div class="filter-pills" id="repoFilterPills" role="group"
+            aria-label="Filter GitHub repositories by category">
+            <button type="button" class="filter-pill active" data-repo-filter="all">All (12)</button>
+            <button type="button" class="filter-pill" data-repo-filter="ui-web">Web &amp; UI</button>
+            <button type="button" class="filter-pill" data-repo-filter="apps">Mobile &amp; Desktop</button>
+            <button type="button" class="filter-pill" data-repo-filter="backend">Backend &amp; DevOps</button>
+          </div>
+          <input type="search" id="repoSearch" class="repo-search"
+            placeholder="Search repos (e.g. PawPatrol, TimeCraft, NewHR)..." aria-label="Search GitHub repositories" />
+        </div>
+
+        <div class="repo-grid" id="repoGrid"></div>
+      </div>
+    </section>
+
+    <!-- About Me, UX Process & Skills -->
+    <section id="process">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">04 / About Me, Process &amp; Skills</span>
+            <h2>From user friction to production UI</h2>
+          </div>
+          <p class="section-sub">
+            My engineering experience across HTML, CSS, JavaScript, React, Android, and Django helps me design
+            interfaces that respect real API constraints, offline states, and browser performance.
+          </p>
+        </div>
+
+        <!-- About Me Bento Card Row -->
+        <div class="about-bento reveal" style="margin-bottom: 2.2rem;">
+          <article class="bento-glass">
+            <span class="eyebrow" style="margin-bottom: 0.35rem;">About Me</span>
+            <h3 style="margin: 0 0 0.7rem; font-size: 1.38rem; letter-spacing: -0.02em;">
+              Design-minded developer bridging usability &amp; clean engineering
+            </h3>
+            <p style="margin: 0; color: var(--ink-muted); font-size: 0.94rem;">
+              I’m <strong>Shashank A Poojary</strong> from <strong>Bengaluru, India</strong>—currently working as a
+              <strong>Web Designer &amp; UI/UX Developer at Armol Polymers</strong>, building responsive website
+              layouts, navigation systems, and interactive frontend experiences. I hold a BCA degree (Udupi College of
+              Professional Studies, Manipal), completed Full Stack Development training at Pentagon Space, and gained
+              hands-on product internship experience at My Computer, Udupi.
+            </p>
+          </article>
+
+          <div class="bento-glass about-stats-grid">
+            <div class="about-stat-tile">
+              <strong>12</strong>
+              <span>Public GitHub Repositories</span>
+            </div>
+            <div class="about-stat-tile">
+              <strong>6</strong>
+              <span>Featured UI/UX Case Studies</span>
+            </div>
+            <div class="about-stat-tile">
+              <strong>BCA</strong>
+              <span>Mangalore Univ. (2021–24)</span>
+            </div>
+            <div class="about-stat-tile">
+              <strong>BLR</strong>
+              <span>Bengaluru · Ready to Join</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="process-grid reveal">
+          <div class="process-step">
+            <span class="step-num">STEP 01</span>
+            <h3>Understand &amp; Structure</h3>
+            <p>Map user goals, task frequency, and core CRUD/API states before drawing pixels—keeping navigation shallow
+              and predictable.</p>
+          </div>
+          <div class="process-step">
+            <span class="step-num">STEP 02</span>
+            <h3>Wireframe &amp; Flow</h3>
+            <p>Sketch low-fidelity flows for search, filtering, and multi-step forms (like ticket booking and incident
+              triage) to remove extra clicks.</p>
+          </div>
+          <div class="process-step">
+            <span class="step-num">STEP 03</span>
+            <h3>Visual Hierarchy &amp; UI</h3>
+            <p>Apply consistent spacing, typographic contrast, and reusable component patterns across desktop and mobile
+              viewports.</p>
+          </div>
+          <div class="process-step">
+            <span class="step-num">STEP 04</span>
+            <h3>Build, Test &amp; Refine</h3>
+            <p>Translate designs into semantic HTML5, CSS3, JavaScript, React, or Bootstrap—validating states, edge
+              cases, and responsiveness.</p>
+          </div>
+        </div>
+
+        <div class="skills-split reveal">
+          <div class="skill-panel">
+            <h4>UI/UX &amp; Frontend Craft <span>Interface</span></h4>
+            <div class="skill-chips">
+              <span class="skill-chip">Responsive Web Design</span>
+              <span class="skill-chip">User Flows &amp; Wireframing</span>
+              <span class="skill-chip">Component Reusability</span>
+              <span class="skill-chip">HTML5</span>
+              <span class="skill-chip">CSS3</span>
+              <span class="skill-chip">JavaScript</span>
+              <span class="skill-chip">React.js</span>
+              <span class="skill-chip">Next.js &amp; TypeScript</span>
+              <span class="skill-chip">Tailwind CSS</span>
+              <span class="skill-chip">Bootstrap</span>
+            </div>
+          </div>
+
+          <div class="skill-panel">
+            <h4>Technical Fluency <span>Product &amp; API</span></h4>
+            <div class="skill-chips">
+              <span class="skill-chip">Python</span>
+              <span class="skill-chip">Django &amp; DRF</span>
+              <span class="skill-chip">REST APIs &amp; JSON</span>
+              <span class="skill-chip">MySQL / SQL</span>
+              <span class="skill-chip">PHP</span>
+              <span class="skill-chip">Java (Android MVVM)</span>
+              <span class="skill-chip">Lazy Loading</span>
+            </div>
+          </div>
+
+          <div class="skill-panel">
+            <h4>Workflow &amp; Tooling <span>Collaboration</span></h4>
+            <div class="skill-chips">
+              <span class="skill-chip">Git &amp; GitHub</span>
+              <span class="skill-chip">Docker &amp; GitHub Actions</span>
+              <span class="skill-chip">VS Code</span>
+              <span class="skill-chip">Postman API Testing</span>
+              <span class="skill-chip">UI Debugging &amp; QA</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Design System & Live Accent Theme Lab -->
+    <section id="design-system">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">05 / UI Craft Specimen</span>
+            <h2>Live Design Tokens &amp; Theme Lab</h2>
+          </div>
+          <p class="section-sub">
+            Switch accent palettes live across the entire portfolio, copy color hex tokens, or press
+            <strong>Ctrl+K</strong> to launch the command palette.
+          </p>
+        </div>
+
+        <div class="tokens-grid reveal">
+          <div class="token-box">
+            <h3 style="margin: 0; font-size: 1.08rem;">Live Accent Palette Switcher</h3>
+            <div class="accent-switcher" role="group" aria-label="Choose portfolio accent color">
+              <button type="button" class="accent-pill active" data-accent-pick="cobalt">
+                <span class="accent-dot" style="background:#3b82f6;"></span>Electric Blue
+              </button>
+              <button type="button" class="accent-pill" data-accent-pick="violet">
+                <span class="accent-dot" style="background:#8b5cf6;"></span>Violet Pulse
+              </button>
+              <button type="button" class="accent-pill" data-accent-pick="emerald">
+                <span class="accent-dot" style="background:#10b981;"></span>Emerald Studio
+              </button>
+              <button type="button" class="accent-pill" data-accent-pick="coral">
+                <span class="accent-dot" style="background:#f43f5e;"></span>Rose Gradient
+              </button>
+            </div>
+
+            <div class="swatch-grid">
+              <button type="button" class="swatch-btn" data-copy="#05070E">
+                <div class="swatch-color" style="background: #05070E;"></div>
+                <strong>Obsidian Base</strong>
+                <small>#05070E</small>
+              </button>
+              <button type="button" class="swatch-btn" data-copy="#0D1324">
+                <div class="swatch-color" style="background: #0D1324;"></div>
+                <strong>Deep Navy</strong>
+                <small>#0D1324</small>
+              </button>
+              <button type="button" class="swatch-btn" data-copy="#3B82F6">
+                <div class="swatch-color" style="background: var(--accent);"></div>
+                <strong>Electric Accent</strong>
+                <small>Click Copy</small>
+              </button>
+              <button type="button" class="swatch-btn" data-copy="#8B5CF6">
+                <div class="swatch-color" style="background: #8B5CF6;"></div>
+                <strong>Subtle Purple</strong>
+                <small>#8B5CF6</small>
+              </button>
+            </div>
+          </div>
+
+          <div class="token-box">
+            <h3 style="margin: 0; font-size: 1.08rem;">Typographic Pairing</h3>
+            <div class="type-scale">
+              <div class="type-row">
+                <span style="font-family: var(--font-display); font-weight: 800; font-size: 1.4rem;">Outfit 800
+                  Display</span>
+                <code>Hero / Headings</code>
+              </div>
+              <div class="type-row">
+                <span style="font-weight: 500; font-size: 1.05rem;">Inter 400 / 600 Body</span>
+                <code>UI &amp; Case Copy</code>
+              </div>
+              <div class="type-row" style="border-bottom: none; padding-bottom: 0;">
+                <span style="font-family: var(--font-mono); font-size: 0.9rem;">JetBrains Mono 500</span>
+                <code>Specs / Tokens</code>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience, Education & Training Timeline -->
+    <section id="background">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">06 / Experience &amp; Education</span>
+            <h2>Background at a glance</h2>
+          </div>
+        </div>
+
+        <div class="timeline-grid reveal">
+          <article class="timeline-card">
+            <div>
+              <span class="timeline-date">JAN 2026 – PRESENT · PROFESSIONAL EXPERIENCE</span>
+              <h3>Web Designer &amp; UI/UX Developer</h3>
+              <span class="timeline-org">Armol Polymers · Bengaluru</span>
+            </div>
+            <ul>
+              <li>Design and develop responsive website layouts and user interfaces, focusing on usability, visual
+                consistency and accessibility across desktop, tablet and mobile devices.</li>
+              <li>Implement webpage layouts, navigation components, styling and interactive frontend elements using
+                HTML, CSS and JavaScript.</li>
+              <li>Maintain and update website content, images, page layouts and visual elements to improve website
+                presentation and usability.</li>
+              <li>Apply responsive design principles and cross-browser compatibility techniques to deliver consistent
+                user experiences across different devices and browsers.</li>
+              <li>Assist with website optimization, UI improvements, layout refinement and frontend code maintenance.
+              </li>
+              <li>Translate business and website requirements into functional webpage designs and user-friendly digital
+                interfaces.</li>
+            </ul>
+          </article>
+
+          <article class="timeline-card">
+            <div>
+              <span class="timeline-date">INTERNSHIP</span>
+              <h3>Software Development Intern</h3>
+              <span class="timeline-org">My Computer · Udupi</span>
+            </div>
+            <ul>
+              <li>Built responsive user interfaces for <strong>MyBus</strong>, a web-based bus ticketing system.</li>
+              <li>Connected frontend booking interactions with PHP/MySQL backend CRUD workflows.</li>
+              <li>Performed application testing and debugging to fix functional and UI issues.</li>
+            </ul>
+          </article>
+
+          <article class="timeline-card">
+            <div>
+              <span class="timeline-date">DEC 2024 – OCT 2025</span>
+              <h3>Full Stack Development Training</h3>
+              <span class="timeline-org">Pentagon Space · Bangalore</span>
+            </div>
+            <ul>
+              <li>Completed intensive full-stack training bridging frontend UI and backend architecture.</li>
+              <li>Built <strong>EmployeeHub</strong> with responsive Bootstrap layouts, REST APIs, and interactive
+                analytics.</li>
+              <li>Practiced clean code organization, debugging, and API testing with Postman.</li>
+            </ul>
+          </article>
+
+          <article class="timeline-card">
+            <div>
+              <span class="timeline-date">2021 – 2024</span>
+              <h3>Bachelor of Computer Applications (BCA)</h3>
+              <span class="timeline-org">Udupi College of Professional Studies, Manipal (Mangalore University)</span>
+            </div>
+            <ul>
+              <li>Strong foundation in software engineering, web technologies, databases, and OOP.</li>
+              <li>Applied academic concepts across web, desktop, and mobile projects on GitHub.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" style="border-bottom: none;">
+      <div class="container">
+        <div class="contact-card reveal">
+          <div>
+            <span class="eyebrow">07 / Let’s Connect</span>
+            <h2>Looking for a junior UI/UX Designer who speaks frontend?</h2>
+            <p>
+              I’m based in <strong>Bengaluru, India</strong> and available for entry-level UI/UX Designer, Product
+              Design Intern, or UI/Frontend Developer opportunities.
+            </p>
+            <div class="contact-actions">
+              <a href="mailto:shashankapoojary22@gmail.com" class="btn-primary">Email Me ↗</a>
+              <button type="button" class="btn-secondary" id="copyEmailFooter">Copy Email Address</button>
+            </div>
+
+            <div class="contact-list">
+              <div class="contact-item">
+                <div>
+                  <small>Email</small>
+                  <strong>shashankapoojary22@gmail.com</strong>
+                </div>
+                <button type="button" class="filter-pill copy-btn"
+                  data-copy="shashankapoojary22@gmail.com">Copy</button>
+              </div>
+
+              <div class="contact-item">
+                <div>
+                  <small>Phone</small>
+                  <strong>+91 8217584645</strong>
+                </div>
+                <a href="tel:+918217584645" class="filter-pill">Call</a>
+              </div>
+
+              <div class="contact-item">
+                <div>
+                  <small>GitHub</small>
+                  <strong>github.com/shashank4522</strong>
+                </div>
+                <a href="https://github.com/shashank4522" target="_blank" rel="noopener noreferrer"
+                  class="filter-pill">Visit ↗</a>
+              </div>
+
+              <div class="contact-item">
+                <div>
+                  <small>Location</small>
+                  <strong>Bengaluru, India</strong>
+                </div>
+                <span class="tag">Open to Work</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Premium Static Mailto Contact Form -->
+          <form class="contact-form" action="mailto:shashankapoojary22@gmail.com" method="GET">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <strong style="font-size:1.05rem;">Send a Quick Message</strong>
+              <span class="tag">Direct Mail</span>
+            </div>
+            <div class="form-field">
+              <label for="contactSubject">Subject</label>
+              <input id="contactSubject" name="subject" type="text" class="premium-input"
+                placeholder="UI/UX Role / Portfolio Inquiry" required />
+            </div>
+            <div class="form-field">
+              <label for="contactBody">Message</label>
+              <textarea id="contactBody" name="body" rows="4" class="premium-input"
+                placeholder="Hi Shashank, let's connect regarding..." required style="resize:vertical;"></textarea>
+            </div>
+            <button type="submit" class="btn-primary" style="justify-content:center; width:100%;">
+              Compose in Mail App →
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container site-footer">
+    <span>© <span id="yearNow"></span> Shashank A Poojary · Crafted with HTML, CSS &amp; Vanilla JS</span>
+    <span>UI/UX &amp; Frontend Portfolio · Press Ctrl+K for Quick Navigation</span>
+  </footer>
+
+  <!-- Case Study Modal -->
+  <div class="modal-backdrop" id="caseModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div>
+          <span class="eyebrow" id="modalEyebrow">CASE STUDY</span>
+          <h2 id="modalTitle">Project Title</h2>
+        </div>
+        <button type="button" class="close-btn" id="closeModal" aria-label="Close case study">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Command Palette Modal (Ctrl+K) -->
+  <div class="modal-backdrop" id="cmdModal" role="dialog" aria-modal="true"
+    aria-label="Quick navigation command palette">
+    <div class="cmd-dialog">
+      <input type="text" id="cmdInput" class="cmd-input" placeholder="Type a command or jump to a section..."
+        aria-label="Filter commands" />
+      <div class="cmd-list" id="cmdList"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
